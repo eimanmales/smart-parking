@@ -1,0 +1,24 @@
+<ion-content>
+  <svg viewBox="0 0 9 5" class="plano">
+    @for (e of espaciosPiso(); track e.id) {
+      <rect [attr.x]="e.columna + 0.06" [attr.y]="parking.filaVisual(e) + 0.06"
+            width="0.88" height="0.88" rx="0.12"
+            [attr.fill]="e.id === espacio()?.id ? '#2ecc71' : '#d9dee7'" />
+    }
+    @if (espacio()) {
+      <polyline [attr.points]="ruta()" fill="none" stroke="#1c5ce8" stroke-width="0.12"
+                stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="0.5" cy="2.5" r="0.22" fill="#1c5ce8" />
+    }
+  </svg>
+
+  @if (espacio(); as e) {
+    <div class="tarjeta">
+      <small>Dirígete al espacio</small>
+      <h2>{{ e.codigo }}</h2>
+      <span>Piso {{ e.pisos.numero }} - Zona {{ e.zona }}</span>
+    </div>
+  }
+
+  <ion-button expand="block" class="ion-margin" (click)="finalizar()">Finalizar navegación</ion-button>
+</ion-content>

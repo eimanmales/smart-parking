@@ -1,0 +1,85 @@
+.tarjeta {
+  margin-bottom: 14px;
+  padding: 16px;
+  background: #fff;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(15, 42, 107, 0.10);
+
+  &.activo { border-color: var(--ion-color-primary); }
+}
+
+.cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.placa {
+  padding: 4px 14px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #0f2a6b;
+  background: #ffd84d;
+  border: 2px solid #0f2a6b;
+  border-radius: 8px;
+}
+
+.chip {
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--verde);
+  border-radius: 20px;
+}
+
+.datos { margin: 10px 0; color: #5b6577; }
+
+.acciones { display: flex; gap: 8px; ion-button { margin: 0; } }
+
+.vacio {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 24px;
+  text-align: center;
+  color: #5b6577;
+  background: #f3f5fa;
+  border-radius: 16px;
+  b { color: #0f2a6b; }
+}
+
+.campo {
+  display: block;
+  margin-bottom: 14px;
+
+  span { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: #5b6577; }
+
+  input {
+    width: 100%;
+    box-sizing: border-box;
+    height: 48px;
+    padding: 0 14px;
+    font-size: 15px;
+    color: #0f2a6b;
+    border: 1px solid #d5dbe8;
+    border-radius: 12px;
+    outline: 0;
+
+    &:focus {
+      border-color: var(--ion-color-primary);
+      box-shadow: 0 0 0 3px rgba(28, 92, 232, 0.15);
+    }
+  }
+}
+
+.error {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #b3261e;
+  background: #fdecea;
+  border-radius: 10px;
+}

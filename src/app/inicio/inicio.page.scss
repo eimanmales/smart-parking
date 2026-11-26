@@ -1,0 +1,121 @@
+.hero {
+  height: 38%; min-height: 220px; position: relative;
+  background: linear-gradient(rgba(10,20,50,.55), rgba(10,20,50,.55)),
+              url('/assets/img/Parqueadero.jpg') center / cover;
+  display: flex; align-items: center; justify-content: center; color: #fff;
+}
+.logo { text-align: center; }
+.pin { width: 52px; height: 52px; margin: 0 auto 8px; border-radius: 50% 50% 50% 0;
+       transform: rotate(-45deg); background: var(--ion-color-primary);
+       display: grid; place-items: center; font-weight: 800; }
+.pin { > * { transform: rotate(45deg); } }
+.contenido { padding: 20px; text-align: center;
+  h1 { color: #0f2a6b; margin: 0 0 4px; } p { color: #5b6577; margin: 0 0 16px; } }
+.buscador {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.campo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 4px 14px;
+  background: #fff;
+  border: 1px solid #e3e8f4;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(15, 42, 107, 0.12);
+
+  .lupa {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    color: var(--ion-color-primary);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 15px;
+    color: #0f2a6b;
+
+    &::placeholder { color: #8a93a3; }
+  }
+
+  .flecha {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--ion-color-primary);
+
+    svg { width: 22px; height: 22px; }
+  }
+}
+
+.sugerencias {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  margin: 6px 0 0;
+  padding: 6px 0;
+  max-height: 220px;
+  overflow-y: auto;
+  list-style: none;
+  text-align: left;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(15, 42, 107, 0.18);
+
+  li {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 16px;
+
+    b { color: #0f2a6b; }
+    small { color: #8a93a3; }
+
+    &:active { background: #eef3ff; }
+  }
+}
+
+.ubicacion {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 16px;
+  text-align: left;
+  background: #eef3ff;
+  border-radius: 18px;
+
+  .pin-ubicacion {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #dbe6ff;
+    color: var(--ion-color-primary);
+
+    svg { width: 24px; height: 24px; }
+  }
+
+  .texto {
+    display: flex;
+    flex-direction: column;
+    b { color: var(--ion-color-primary); font-size: 16px; }
+    span { color: #5b6577; }
+  }
+}

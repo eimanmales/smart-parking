@@ -1,0 +1,12 @@
+<ion-header>
+  <ion-toolbar><ion-title>Perfil</ion-title></ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div style="padding:18px; border-radius:16px; background:#f3f5fa; margin-bottom:20px;">
+    <b style="font-size:18px; color:#0f2a6b;">{{ nombre() }}</b><br />
+    <span style="color:#5b6577;">{{ email() }}</span>
+  </div>
+  <ion-button expand="block" (click)="irVehiculos()">Mis vehículos</ion-button>
+  <ion-button expand="block" color="danger" (click)="salir()">Cerrar sesión</ion-button>
+</ion-content>

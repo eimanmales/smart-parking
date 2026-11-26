@@ -1,0 +1,55 @@
+<ion-content>
+  <header class="cabecera">
+    <small class="etiqueta">Centro comercial</small>
+
+    <div class="selector">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2a7 7 0 0 0-7 7c0 5.2 6.2 12.2 6.5 12.5a1 1 0 0 0 1.5 0C12.8 21.2 19 14.2 19 9a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
+      </svg>
+
+      <ion-select
+        aria-label="Centro comercial"
+        interface="action-sheet"
+        cancelText="Cancelar"
+        [interfaceOptions]="{ header: 'Elige un centro comercial' }"
+        [value]="centro()?.id"
+        (ionChange)="alElegirCentro($event)">
+        @for (c of centros(); track c.id) {
+          <ion-select-option [value]="c.id">{{ c.nombre }}</ion-select-option>
+        }
+      </ion-select>
+    </div>
+
+    <div class="pisos">
+      @for (p of pisos(); track p.id) {
+        <button [class.activo]="p.id === piso()?.id" (click)="elegirPiso(p)">Piso {{ p.numero }}</button>
+      }
+    </div>
+  </header>
+
+  <div class="plano">
+    @for (e of espacios(); track e.id) {
+      <button class="celda" [class]="'celda ' + e.estado"
+              [class.sel]="e.id === seleccionado()?.id"
+              [style.grid-column]="e.columna"
+              [style.grid-row]="e.fila <= 2 ? e.fila : e.fila + 1"
+              (click)="elegir(e)"></button>
+    }
+  </div>
+
+  @if (piso() && !espacios().length) {
+    <p class="vacio">Este piso aún no tiene espacios registrados.</p>
+  }
+
+  <div class="resumen">
+    <b>Piso {{ piso()?.numero }} - Zona A</b>
+    <span>{{ disponibles() }} espacios disponibles de {{ espacios().length }}</span>
+    <div class="leyenda">
+      <i class="punto disponible"></i> Disponible
+      <i class="punto ocupado"></i> Ocupado
+      <i class="punto reservado"></i> Reservado
+    </div>
+  </div>
+
+  <ion-button expand="block" class="ion-margin" (click)="verRuta()">Ver ruta</ion-button>
+</ion-content>

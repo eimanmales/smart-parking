@@ -1,0 +1,72 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="volver()">← Perfil</ion-button>
+    </ion-buttons>
+    <ion-title>Mis vehículos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @for (v of vehiculos(); track v.id) {
+    <div class="tarjeta" [class.activo]="v.id === parking.vehiculoActivoId()">
+      <div class="cabeza">
+        <span class="placa">{{ v.placa }}</span>
+        @if (v.id === parking.vehiculoActivoId()) {
+          <span class="chip">En uso</span>
+        } @else {
+          <ion-button size="small" fill="outline" (click)="usar(v)">Usar este</ion-button>
+        }
+      </div>
+      <div class="datos">{{ v.marca }} {{ v.modelo }} · {{ v.color }}</div>
+      <div class="acciones">
+        <ion-button size="small" color="warning" (click)="editar(v)">Editar</ion-button>
+        <ion-button size="small" color="danger" (click)="confirmarEliminar(v)">Eliminar</ion-button>
+      </div>
+    </div>
+  } @empty {
+    <div class="vacio">
+      <b>Aún no tienes vehículos</b>
+      <span>Registra uno para poder reservar y estacionar.</span>
+    </div>
+  }
+
+  <ion-button expand="block" class="ion-margin-top" (click)="nuevo()">Agregar vehículo</ion-button>
+</ion-content>
+
+<ion-modal [isOpen]="modalAbierto()" (didDismiss)="cerrar()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>{{ editandoId() === null ? 'Nuevo vehículo' : 'Editar vehículo' }}</ion-title>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+      <label class="campo">
+        <span>Placa</span>
+        <input type="text" maxlength="7" placeholder="ABC123" autocapitalize="characters"
+               [value]="placa()" (input)="escribir('placa', $event)" />
+      </label>
+      <label class="campo">
+        <span>Marca</span>
+        <input type="text" placeholder="Mazda" [value]="marca()" (input)="escribir('marca', $event)" />
+      </label>
+      <label class="campo">
+        <span>Modelo</span>
+        <input type="text" placeholder="CX-30" [value]="modelo()" (input)="escribir('modelo', $event)" />
+      </label>
+      <label class="campo">
+        <span>Color</span>
+        <input type="text" placeholder="Gris" [value]="color()" (input)="escribir('color', $event)" />
+      </label>
+
+      @if (error()) { <p class="error">{{ error() }}</p> }
+
+      <ion-button expand="block" [disabled]="guardando()" (click)="guardar()">
+        {{ editandoId() === null ? 'Guardar' : 'Actualizar' }}
+      </ion-button>
+      <ion-button expand="block" fill="outline" color="medium" (click)="cerrar()">Cancelar</ion-button>
+    </ion-content>
+  </ng-template>
+</ion-modal>

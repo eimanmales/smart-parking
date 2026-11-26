@@ -1,0 +1,42 @@
+<ion-content>
+  <button class="volver" (click)="volver()">← Detalle del espacio</button>
+
+  @if (espacio(); as e) {
+    <div class="foto">
+      <img [src]="e.imagen_url || '/assets/img/estacionamiento-sensores.jpg'" [alt]="'Espacio ' + e.codigo" />
+      <span class="codigo">{{ e.codigo }}</span>
+      <span class="estado" [class]="'estado ' + e.estado">{{ e.estado }}</span>
+    </div>
+
+    <section class="info">
+      <h2>Piso {{ e.pisos.numero }} - Zona {{ e.zona }}</h2>
+      <ul>
+        <li><b>Tipo:</b> {{ e.tipo }}</li>
+        <li><b>Dimensiones:</b> {{ e.dimensiones }}</li>
+        @if (e.cerca_ascensor) { <li>Cerca del ascensor</li> }
+      </ul>
+    </section>
+
+    <div class="vehiculo">
+  <small>Vehículo a estacionar</small>
+  @if (vehiculos().length) {
+    <ion-select aria-label="Vehículo" interface="action-sheet" cancelText="Cancelar"
+                [interfaceOptions]="{ header: 'Elige tu vehículo' }"
+                [value]="parking.vehiculoActivoId()"
+                (ionChange)="elegirVehiculo($event)">
+      @for (v of vehiculos(); track v.id) {
+        <ion-select-option [value]="v.id">{{ v.placa }} · {{ v.marca }} {{ v.modelo }}</ion-select-option>
+      }
+    </ion-select>
+  } @else {
+    <ion-button fill="outline" expand="block" (click)="irVehiculos()">Registrar un vehículo</ion-button>
+  }
+</div>
+
+    <div class="ion-padding">
+      <ion-button expand="block" (click)="comoLlegar()">Cómo llegar</ion-button>
+      <ion-button expand="block" fill="outline" [disabled]="e.estado !== 'disponible'"
+                  (click)="reservar()">Reservar espacio</ion-button>
+    </div>
+  }
+</ion-content>

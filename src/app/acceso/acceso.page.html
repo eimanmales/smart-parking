@@ -1,0 +1,55 @@
+<ion-content>
+  <section class="hero">
+    <div class="pin">P</div>
+    <h2>Smart Parking</h2>
+  </section>
+
+  <section class="contenido">
+    <div class="tabs">
+      <button [class.activo]="modo() === 'ingresar'" (click)="cambiarModo('ingresar')">Ingresar</button>
+      <button [class.activo]="modo() === 'registrar'" (click)="cambiarModo('registrar')">Registrarme</button>
+    </div>
+
+    @if (modo() === 'registrar') {
+      <label class="campo">
+        <span>Nombre</span>
+        <input type="text" autocomplete="name" placeholder="Tu nombre"
+               [value]="nombre()" (input)="escribir('nombre', $event)" />
+      </label>
+    }
+
+    <label class="campo">
+      <span>Correo</span>
+      <input type="email" autocomplete="email" placeholder="correo@ejemplo.com"
+             [value]="email()" (input)="escribir('email', $event)" />
+    </label>
+
+    <label class="campo">
+      <span>Contraseña</span>
+      <input type="password"
+             [attr.autocomplete]="modo() === 'registrar' ? 'new-password' : 'current-password'"
+             placeholder="Mínimo 6 caracteres"
+             [value]="password()" (input)="escribir('password', $event)"
+             (keyup.enter)="modo() === 'ingresar' && enviar()" />
+    </label>
+
+    @if (modo() === 'registrar') {
+      <label class="campo">
+        <span>Confirmar contraseña</span>
+        <input type="password" autocomplete="new-password" placeholder="Repite la contraseña"
+               [value]="confirmar()" (input)="escribir('confirmar', $event)"
+               (keyup.enter)="enviar()" />
+      </label>
+    }
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    <ion-button expand="block" [disabled]="cargando()" (click)="enviar()">
+      {{ cargando() ? 'Un momento...' : (modo() === 'ingresar' ? 'Ingresar' : 'Crear cuenta') }}
+    </ion-button>
+
+    <button class="volver" (click)="router.navigateByUrl('/inicio')">← Volver al inicio</button>
+  </section>
+</ion-content>

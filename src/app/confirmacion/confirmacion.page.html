@@ -1,0 +1,55 @@
+<ion-content>
+  <section class="centro">
+
+    <div class="icono">
+      <span class="chispa c1"></span>
+      <span class="chispa c2"></span>
+      <span class="chispa c3"></span>
+      <span class="chispa c4"></span>
+      <div class="check">
+        <svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="#fff"
+             stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="5 13 10 18 19 7" />
+        </svg>
+      </div>
+    </div>
+
+    <h1>¡Ya estás estacionado!</h1>
+
+    @if (espacio(); as e) {
+      <p class="mensaje">
+        Tu vehículo @if (placa()) { <b>{{ placa() }}</b> }
+        se ha registrado en el espacio <b>{{ e.codigo }}</b>.
+      </p>
+
+      <div class="tarjeta">
+        <div class="fila">
+          <svg viewBox="0 0 24 24" width="44" height="44" fill="#1c5ce8">
+            <path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11
+                     a2 2 0 0 1 2 2v4h-2v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V17H8v1.5
+                     a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V17H3v-4a2 2 0 0 1 2-2zm2.4-4l-1 3h11.2l-1-3H7.4z
+                     M6.5 13.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm11 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/>
+          </svg>
+          <div class="datos">
+            <b>{{ e.codigo }}</b>
+            <span>Piso {{ e.pisos.numero }} - Zona {{ e.zona }}</span>
+          </div>
+        </div>
+
+        @if (placa()) {
+          <div class="fila vehiculo">
+            <span class="placa">{{ placa() }}</span>
+            <div class="datos">
+              <b>Tu vehículo</b>
+              @if (descripcionVehiculo()) { <span>{{ descripcionVehiculo() }}</span> }
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <p class="mensaje">Cargando información...</p>
+    }
+
+    <ion-button expand="block" class="boton" (click)="volver()">Volver al inicio</ion-button>
+  </section>
+</ion-content>

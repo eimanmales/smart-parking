@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Historial</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @for (r of registros(); track r.id) {
+    <div class="item">
+      <div class="info">
+        <b>{{ r.espacios.codigo }}</b>
+        <span>Piso {{ r.espacios.pisos.numero }} - Zona {{ r.espacios.zona }}</span>
+        @if (r.placa) { <span>Vehículo: {{ r.placa }}</span> }
+        <small>
+          {{ r.tipo === 'reservado' ? 'Reservado' : 'Estacionado' }} ·
+          {{ r.created_at | date:'medium' }}
+        </small>
+      </div>
+
+      @if (!r.liberado_at) {
+        <div class="acciones">
+          @if (r.tipo === 'reservado') {
+            <ion-button size="small" (click)="comoLlegar(r)">Cómo llegar</ion-button>
+          }
+          <ion-button size="small" color="danger" (click)="confirmarLiberar(r)">
+            {{ r.tipo === 'reservado' ? 'Cancelar reserva' : 'Liberar espacio' }}
+          </ion-button>
+        </div>
+      } @else {
+        <span class="liberado">Liberado</span>
+      }
+    </div>
+  } @empty {
+    <p>Aún no tienes registros.</p>
+  }
+</ion-content>
